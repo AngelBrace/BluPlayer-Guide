@@ -25,6 +25,7 @@
         <a href="#how">How it works</a>
         <a href="#setup">Watch-along setup</a>
         <a href="#overlay">OBS overlay</a>
+        <a href="#playhead">Playhead</a>
         <a href="#download">Download</a>
       </nav>
     </div>
@@ -247,12 +248,123 @@
         </article>
         <article>
           <h3>Playhead edit mode</h3>
-          <p>Drag the Playhead sides or corners to resize the window. The inner pieces keep their size and position. After you move the pointer off the Playhead, the Close X fades away and returns when the pointer is over the Playhead again. Right-click the floating Playhead to move and resize the banner, cover, track text, and clock. Edit mode labels each piece and shows <strong>Drag Banner/Logo Here</strong> or <strong>Drag Background Here</strong> on empty image spots. Settings on the Playhead stay in sync with Setup, including theme, accent color, opacity, and piece toggles. The font list shows every font installed on the PC, and each name is drawn in that font. Compact clock, Spotify, and Branded banner apply ready-made layouts. Default restores the original arrangement. The OBS overlay stays the compact card.</p>
+          <p>Drag the Playhead sides or corners to resize the window. The inner pieces keep their size and position. After you move the pointer off the Playhead, the Close X fades away and returns when the pointer is over the Playhead again. Right-click the floating Playhead to move and resize the banner, cover, track text, and clock. The <a href="#playhead">Playhead settings</a> section shows this with a mock-up, and lists the font, piece, theme, image, and preset choices.</p>
         </article>
         <article>
           <h3>Honest unsupported state</h3>
           <p>If a page hides the HTML5 playhead, BluPlayer shows Playhead unavailable. It does not invent a timestamp.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="playhead">
+      <div class="section-head">
+        <p class="kicker">Playhead settings</p>
+        <h2>Place the pieces, then size the window</h2>
+        <p>The floating Playhead is a small card you can arrange. Right-click it to edit the layout. Drag the sides or corners to resize the window. The inner pieces keep their size and position.</p>
+      </div>
+      <div class="playhead-guide">
+        <div class="playhead-stage">
+          <div class="playhead-mock" id="playhead-mock">
+            <div class="playhead-mock-bar">
+              <span>Playhead</span>
+              <span class="playhead-mock-close" aria-hidden="true">✕</span>
+            </div>
+            <div class="playhead-piece playhead-banner" data-piece="banner">
+              <span class="playhead-label">Banner / Logo</span>
+              <strong>Watch-along</strong>
+            </div>
+            <div class="playhead-piece playhead-cover" data-piece="cover">
+              <span class="playhead-label">Cover</span>
+            </div>
+            <div class="playhead-piece playhead-text" data-piece="text">
+              <span class="playhead-label">Track text</span>
+              <span>Movie title</span>
+            </div>
+            <div class="playhead-piece playhead-clock" data-piece="clock">
+              <span class="playhead-label">Clock</span>
+              <span>00:03:15 / 02:21:33</span>
+            </div>
+            <div class="playhead-mock-playbar" aria-hidden="true"><span></span></div>
+            <button class="playhead-resize" id="playhead-resize" type="button" aria-label="Resize Playhead window"></button>
+          </div>
+          <p class="playhead-hint" id="playhead-hint">Drag the purple corner to resize the window. The pieces stay the same size.</p>
+        </div>
+        <div class="playhead-side">
+          <div class="playhead-actions">
+            <button class="btn btn-primary" id="playhead-edit" type="button">Edit layout</button>
+            <button class="btn btn-ghost" id="playhead-reset" type="button">Reset mock-up</button>
+          </div>
+          <ol class="playhead-steps">
+            <li>Drag the Playhead sides or corners to make the window larger or smaller. The banner, cover, track text, and clock keep their size.</li>
+            <li>Right-click the Playhead to enter edit mode. Each piece shows its name. Drag a piece to move it, and drag a corner handle to resize it. Pieces stay inside the Playhead and may overlap.</li>
+            <li>Empty image spots say <strong>Drag Banner/Logo Here</strong> or <strong>Drag Background Here</strong>. Right-click again or press <kbd>Esc</kbd> to finish. BluPlayer saves the layout automatically.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="playhead-settings-layout">
+        <div class="playhead-settings-mock" aria-hidden="true">
+          <p class="playhead-settings-title">Playhead Settings</p>
+          <label>Font</label>
+          <div class="playhead-settings-field">Impact</div>
+          <div class="playhead-settings-row">
+            <div><label>Weight</label><div class="playhead-settings-field">Bold</div></div>
+            <div><label>Size</label><div class="playhead-settings-field">16</div></div>
+          </div>
+          <p class="playhead-settings-group">Pieces</p>
+          <p class="playhead-settings-check">Show banner / logo</p>
+          <p class="playhead-settings-check">Show cover</p>
+          <p class="playhead-settings-check">Show track text</p>
+          <p class="playhead-settings-check">Show playbar</p>
+          <p class="playhead-settings-check">Show elapsed / total time</p>
+          <p class="playhead-settings-check">Show remaining time</p>
+          <p class="playhead-settings-check">Show frame timecode</p>
+          <p class="playhead-settings-check">Emphasize the paused timestamp</p>
+          <p class="playhead-settings-check">Transparent overlay background</p>
+          <label>Theme</label>
+          <div class="playhead-settings-field">Dark</div>
+          <label>Accent color</label>
+          <div class="playhead-settings-field">Twitch Purple (#9146FF)</div>
+          <label>Playhead opacity</label>
+          <div class="playhead-settings-slider"><span style="width:100%"></span></div>
+          <p class="playhead-settings-group">Banner / logo and background</p>
+          <div class="playhead-settings-field">Choose banner · Choose background</div>
+          <label>Background fit</label>
+          <div class="playhead-settings-field">Fill · Fit · Stretch</div>
+          <label>Background dim</label>
+          <div class="playhead-settings-slider"><span style="width:8%"></span></div>
+          <p class="playhead-settings-group">Presets</p>
+          <div class="playhead-settings-preset">Compact clock</div>
+          <div class="playhead-settings-preset">Spotify</div>
+          <div class="playhead-settings-preset">Branded banner</div>
+          <div class="playhead-settings-preset">Default</div>
+        </div>
+        <div class="playhead-settings-grid">
+          <article>
+            <h3>Open Settings</h3>
+            <p>Right-click the Playhead, then click <strong>Settings</strong>. The same choices stay in sync with Setup.</p>
+          </article>
+          <article>
+            <h3>Font, weight, and size</h3>
+            <p>The font list shows every font installed on the PC, and each name is drawn in that font. Weight is Normal, SemiBold, or Bold. Size runs from 12 to 28.</p>
+          </article>
+          <article>
+            <h3>Pieces and counters</h3>
+            <p>Show or hide the banner, cover, track text, playbar, elapsed / total, remaining time, and frame timecode. You can also emphasize the paused timestamp and use a transparent overlay background.</p>
+          </article>
+          <article>
+            <h3>Theme, accent, and opacity</h3>
+            <p>Pick a background theme and an accent color. Opacity runs from 25% to 100%.</p>
+          </article>
+          <article>
+            <h3>Banner and background</h3>
+            <p>Choose a logo or banner, and one background image. Fit can fill, fit, or stretch. Dim runs from 0% to 85% so the clock stays readable.</p>
+          </article>
+          <article>
+            <h3>Presets</h3>
+            <p><strong>Compact clock</strong>, <strong>Spotify</strong>, and <strong>Branded banner</strong> apply ready-made layouts. <strong>Default</strong> restores the original arrangement. The OBS overlay stays the compact card.</p>
+          </article>
+        </div>
       </div>
     </section>
 

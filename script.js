@@ -88,6 +88,138 @@ demoToggle?.addEventListener("click", () => {
   render();
 });
 
+const playheadMock = document.querySelector("#playhead-mock");
+const playheadEdit = document.querySelector("#playhead-edit");
+const playheadReset = document.querySelector("#playhead-reset");
+const playheadResize = document.querySelector("#playhead-resize");
+const playheadHint = document.querySelector("#playhead-hint");
+const playheadDefaults = {
+  width: 420,
+  height: 168,
+  pieces: {
+    banner: { left: 16, top: 28, width: 250, height: 52 },
+    cover: { left: 278, top: 28, width: 52, height: 52 },
+    text: { left: 16, top: 92, width: 180, height: 52 },
+    clock: { left: 210, top: 92, width: 190, height: 52 }
+  }
+};
+
+function applyPlayheadPiece(name, box) {
+  const piece = playheadMock?.querySelector(`[data-piece="${name}"]`);
+  if (!piece) return;
+  piece.style.left = `${box.left}px`;
+  piece.style.top = `${box.top}px`;
+  piece.style.width = `${box.width}px`;
+  piece.style.height = `${box.height}px`;
+}
+
+function resetPlayheadMock() {
+  if (!playheadMock) return;
+  playheadMock.style.width = `${playheadDefaults.width}px`;
+  playheadMock.style.height = `${playheadDefaults.height}px`;
+  Object.entries(playheadDefaults.pieces).forEach(([name, box]) => applyPlayheadPiece(name, box));
+  playheadMock.classList.remove("is-editing");
+  if (playheadEdit) playheadEdit.textContent = "Edit layout";
+  if (playheadHint) playheadHint.textContent = "Drag the purple corner to resize the window. The pieces stay the same size.";
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+playheadEdit?.addEventListener("click", () => {
+  const editing = playheadMock.classList.toggle("is-editing");
+  playheadEdit.textContent = editing ? "Finish editing" : "Edit layout";
+  if (playheadHint) {
+    playheadHint.textContent = editing
+      ? "Drag a labeled piece to move it, or drag its purple corner to resize it."
+      : "Drag the purple corner to resize the window. The pieces stay the same size.";
+  }
+});
+
+playheadReset?.addEventListener("click", resetPlayheadMock);
+
+playheadMock?.querySelectorAll(".playhead-piece").forEach((piece) => {
+  const handle = document.createElement("span");
+  handle.className = "playhead-piece-handle";
+  piece.appendChild(handle);
+
+  piece.addEventListener("pointerdown", (event) => {
+    if (!playheadMock.classList.contains("is-editing")) return;
+    if (event.target === handle) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const startLeft = piece.offsetLeft;
+    const startTop = piece.offsetTop;
+    piece.setPointerCapture(event.pointerId);
+
+    function onMove(moveEvent) {
+      const maxLeft = playheadMock.clientWidth - piece.offsetWidth;
+      const maxTop = playheadMock.clientHeight - piece.offsetHeight - 16;
+      piece.style.left = `${clamp(startLeft + moveEvent.clientX - startX, 0, Math.max(0, maxLeft))}px`;
+      piece.style.top = `${clamp(startTop + moveEvent.clientY - startY, 22, Math.max(22, maxTop))}px`;
+    }
+
+    function onUp() {
+      piece.removeEventListener("pointermove", onMove);
+      piece.removeEventListener("pointerup", onUp);
+    }
+
+    piece.addEventListener("pointermove", onMove);
+    piece.addEventListener("pointerup", onUp);
+  });
+
+  handle.addEventListener("pointerdown", (event) => {
+    if (!playheadMock.classList.contains("is-editing")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const startWidth = piece.offsetWidth;
+    const startHeight = piece.offsetHeight;
+    handle.setPointerCapture(event.pointerId);
+
+    function onMove(moveEvent) {
+      const maxWidth = playheadMock.clientWidth - piece.offsetLeft;
+      const maxHeight = playheadMock.clientHeight - piece.offsetTop - 16;
+      piece.style.width = `${clamp(startWidth + moveEvent.clientX - startX, 48, Math.max(48, maxWidth))}px`;
+      piece.style.height = `${clamp(startHeight + moveEvent.clientY - startY, 36, Math.max(36, maxHeight))}px`;
+    }
+
+    function onUp() {
+      handle.removeEventListener("pointermove", onMove);
+      handle.removeEventListener("pointerup", onUp);
+    }
+
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+  });
+});
+
+playheadResize?.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  const startX = event.clientX;
+  const startY = event.clientY;
+  const startWidth = playheadMock.offsetWidth;
+  const startHeight = playheadMock.offsetHeight;
+  playheadResize.setPointerCapture(event.pointerId);
+
+  function onMove(moveEvent) {
+    const stageWidth = playheadMock.parentElement?.clientWidth ?? 560;
+    playheadMock.style.width = `${clamp(startWidth + moveEvent.clientX - startX, 280, Math.min(560, stageWidth))}px`;
+    playheadMock.style.height = `${clamp(startHeight + moveEvent.clientY - startY, 150, 280)}px`;
+  }
+
+  function onUp() {
+    playheadResize.removeEventListener("pointermove", onMove);
+    playheadResize.removeEventListener("pointerup", onUp);
+  }
+
+  playheadResize.addEventListener("pointermove", onMove);
+  playheadResize.addEventListener("pointerup", onUp);
+});
+
 copyBtn?.addEventListener("click", async () => {
   const field = document.querySelector("#overlay-url");
   const url = field?.value ?? "";
