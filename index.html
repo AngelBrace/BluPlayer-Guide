@@ -169,7 +169,7 @@
         </li>
         <li>
           <h3>Add the OBS overlay</h3>
-          <p>Click <strong>Copy OBS URL</strong> and add <code>http://localhost:8765/overlay</code> as a Browser Source on the Twitch scene. Keep BluPlayer running while you stream.</p>
+          <p>Click <strong>Copy OBS URL</strong> and add <code>http://localhost:8765/overlay</code> as a Browser Source on the Twitch scene. Keep BluPlayer running while you stream. In Setup, <strong>Overlay port</strong> can change that number if 8765 is already in use. After a port change, paste the new URL into OBS.</p>
         </li>
         <li>
           <h3>Pause to discuss a scene</h3>
@@ -187,7 +187,7 @@
       <div class="split">
         <article class="panel">
           <h3>Built-in overlay</h3>
-          <p>Default URL:</p>
+          <p>Default URL. Setup can change the port:</p>
           <div class="copy-row">
             <input id="overlay-url" type="text" readonly value="http://localhost:8765/overlay"/>
             <button class="btn btn-small" id="copy-overlay" type="button">Copy</button>
@@ -201,7 +201,7 @@
         </article>
         <article class="panel">
           <h3>Custom OBS popup</h3>
-          <p>Poll <code>http://localhost:8765/data</code> from your own HTML. CORS is open, so a Browser Source can read:</p>
+          <p>Poll <code>http://localhost:8765/data</code> from your own HTML. If Setup uses another port, use that port in the address. CORS is open, so a Browser Source can read:</p>
           <pre class="code-block">{
   "elapsedStr": "00:03:15",
   "totalStr": "02:21:33",
