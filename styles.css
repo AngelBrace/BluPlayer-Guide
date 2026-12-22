@@ -321,7 +321,6 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 8px 0 12px; }
   border-radius: 4px;
 }
 .overlay-card.is-paused .overlay-paused { display: inline-block; }
-.overlay-card.is-paused .overlay-time { font-size: 1.15rem; }
 .overlay-rem { color: var(--muted); margin-left: auto; }
 .overlay-tc { color: var(--tc); }
 
